@@ -1,68 +1,94 @@
-import streamlit as st
-from pathlib import Path
+import base64
 from datetime import datetime
+from pathlib import Path
+import streamlit as st
 
 st.set_page_config(
-    page_title="Undangan Digital - Indah & Fauzi",
-    page_icon="🎬",
+    page_title="Warkah Undangan • Indah & Fauzi",
+    page_icon="👑",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
 
 # ==========================================
-# KONFIGURASI UNDANGAN (EDIT SESUAI KEBUTUHAN)
+# KONFIGURASI UNDANGAN (EDIT DI SINI)
 # ==========================================
 CONFIG = {
-    "judul_acara": "Dari Luka Menjadi Takdir",
+    "salam": "Assalamu'alaikum Warahmatullahi Wabarakatuh",
+    "judul_warkah": "Warkah Undangan Pernikahan",
     "mempelai_wanita": "Indah Mardiana Sujana",
     "ayah_wanita": "Endang Sujana",
+    "bio_wanita": "Perempuan berhati lembut yang dulu terlalu sering memberi lebih, hingga akhirnya belajar mencintai dirinya sendiri.",
     "mempelai_pria": "Fauzi",
-    "ayah_pria": "",  # Isi bin/nama ayah Fauzi di sini kalau sudah ada
-    "subjudul": "Kisah tentang hati yang pernah berkali-kali patah, hingga akhirnya diratukan.",
+    "ayah_pria": "",  # Isi nama ayah Fauzi di sini jika sudah ada
+    "bio_pria": "Lelaki yang hadir bukan sekadar menemani, melainkan menenangkan, menjaga, dan meratukan dengan konsisten.",
     "tanggal_acara": "2027-02-14T09:00:00",
-    "tanggal_teks": "Minggu, 14 Februari 2027",
-    "waktu_teks": "09.00 - 13.00 WIB",
-    "lokasi_nama": "Gedung Serbaguna Harmoni",
+    "tanggal_teks": "Ahad, 14 Februari 2027",
+    "waktu_teks": "09.00 – 13.00 WIB",
+    "lokasi_nama": "Balai Pertemuan Melayu",
     "lokasi_alamat": "Jl. Sudirman No. 10, Bengkalis",
     "maps_url": "https://maps.google.com/?q=Bengkalis",
     "video_path": "assets/story_3d.mp4",
     "chapters": [
         {
-            "bab": "BAB 01 • PERNAH BERJUANG SENDIRIAN",
-            "judul": "Berkali-Kali Salah Memilih",
-            "cerita": "Indah bukan orang yang setengah hati saat mencintai. Justru karena terlalu tulus, ia berkali-kali pulang dengan luka—menunggu kabar yang tak pasti, mengalah demi bertahan, dan belajar menelan kecewa sendirian.",
-            "emoji": "🌧️",
+            "bab": "BAB I • HUJAN DI TEPI PANTAI",
+            "judul": "Berkali-Kali Salah Berlabuh",
+            "cerita": "Indah pernah berkali-kali gagal dalam cinta. Bukan karena kurang tulus, melainkan karena terlalu sering bertahan pada rasa yang tidak membalas.",
+            "image": "assets/bab1.jpg",
+            "anim": "zoom-in",
+            "palette": "linear-gradient(135deg, #1b2d36 0%, #355663 100%)",
+            "motif": "🌧️",
         },
         {
-            "bab": "BAB 02 • TITIK BALIK",
-            "judul": "Belajar Berdamai dengan Luka",
-            "cerita": "Sempat terlintas ragu apakah cinta yang sehat itu benar-benar ada untuknya. Indah mulai menutup pintu dengan pelan, bukan karena membenci cinta, tapi karena lelah terus-menerus mengemis rasa aman.",
-            "emoji": "🕯️",
+            "bab": "BAB II • TEDUH DALAM DOA",
+            "judul": "Menutup Pintu yang Melukai",
+            "cerita": "Setelah lelah menebak-nebak, Indah memilih rehat. Ia merapikan kepingan luka sambil percaya bahwa Allah menyiapkan tempat pulang yang lebih layak.",
+            "image": "assets/bab2.jpg",
+            "anim": "pan-right",
+            "palette": "linear-gradient(135deg, #2d2638 0%, #5c4b6e 100%)",
+            "motif": "🕯️",
         },
         {
-            "bab": "BAB 03 • PERTEMUAN YANG MEMULIAKAN",
-            "judul": "Datangnya Fauzi",
-            "cerita": "Lalu hadir Fauzi—bukan dengan janji muluk, melainkan dengan konsistensi. Ia tidak membuat Indah menebak-nebak, tidak membiarkannya berjuang sendirian, dan perlahan menyembuhkan bagian yang dulu retak.",
-            "emoji": "✨",
+            "bab": "BAB III • DATANGNYA PINANGAN RASA",
+            "judul": "Bertemu Fauzi",
+            "cerita": "Lalu datang Fauzi—tanpa drama yang melelahkan. Hadirnya membawa kepastian, adab, dan rasa aman yang selama ini hanya ada di dalam doa.",
+            "image": "assets/bab3.jpg",
+            "anim": "zoom-out",
+            "palette": "linear-gradient(135deg, #0f3d33 0%, #246b5a 100%)",
+            "motif": "🌿",
         },
         {
-            "bab": "BAB 04 • DIRATUKAN SEPENUH HATI",
-            "judul": "Rumah yang Sesungguhnya",
-            "cerita": "Di sisi Fauzi, Indah akhirnya tahu rasanya diratukan: didengarkan, dijaga, dihormati, dan dicintai tanpa syarat. Kini keduanya melangkah ke pelaminan untuk menulis kisah yang tak lagi perlu disembunyikan.",
-            "emoji": "👑",
+            "bab": "BAB IV • MAHLIGAI YANG DIRATUKAN",
+            "judul": "Dari Luka Menjadi Mahkota",
+            "cerita": "Kini langkah yang dulu ragu itu disambut dengan penuh kemuliaan. Indah bukan lagi sekadar pilihan, melainkan ratu yang dijaga sepenuh hati.",
+            "image": "assets/bab4.jpg",
+            "anim": "pan-left",
+            "palette": "linear-gradient(135deg, #3b2a12 0%, #8c6623 100%)",
+            "motif": "👑",
         },
     ],
 }
 
-def format_nama_pria() -> str:
-    if CONFIG["ayah_pria"].strip():
-        return f'{CONFIG["mempelai_pria"]} bin {CONFIG["ayah_pria"].strip()}'
-    return CONFIG["mempelai_pria"]
 
-def format_nama_wanita() -> str:
-    if CONFIG["ayah_wanita"].strip():
-        return f'{CONFIG["mempelai_wanita"]} binti {CONFIG["ayah_wanita"].strip()}'
-    return CONFIG["mempelai_wanita"]
+def img_to_data_uri(path_str: str) -> str | None:
+    p = Path(path_str)
+    if not p.exists() or not p.is_file():
+        return None
+    ext = p.suffix.lower().lstrip(".")
+    mime = "image/jpeg" if ext in ("jpg", "jpeg") else f"image/{ext}"
+    encoded = base64.b64encode(p.read_bytes()).decode("utf-8")
+    return f"data:{mime};base64,{encoded}"
+
+
+def nama_wanita_lengkap() -> str:
+    ayah = CONFIG["ayah_wanita"].strip()
+    return f'{CONFIG["mempelai_wanita"]} binti {ayah}' if ayah else CONFIG["mempelai_wanita"]
+
+
+def nama_pria_lengkap() -> str:
+    ayah = CONFIG["ayah_pria"].strip()
+    return f'{CONFIG["mempelai_pria"]} bin {ayah}' if ayah else CONFIG["mempelai_pria"]
+
 
 guest_name = st.query_params.get("to", "Tamu Undangan")
 
@@ -71,258 +97,315 @@ if "opened" not in st.session_state:
 if "ucapan_list" not in st.session_state:
     st.session_state.ucapan_list = [
         {
-            "nama": "Sahabat Dekat",
+            "nama": "Keluarga Besar",
             "kehadiran": "Hadir",
-            "pesan": "Terharu banget lihat Indah akhirnya ketemu laki-laki yang beneran ngeratujin. Samawa ya Indah & Fauzi!",
+            "pesan": "Tahniah Indah & Fauzi. Semoga menjadi keluarga sakinah, mawaddah, wa rahmah.",
         }
     ]
 
+# ==========================================
+# GAYA MELAYU (SONGKet, EMAS, EMERALD)
+# ==========================================
 st.markdown(
     """
     <style>
-        #MainMenu {visibility: hidden;}
-        footer {visibility: hidden;}
-        header {visibility: hidden;}
+        #MainMenu, footer, header {visibility: hidden;}
         .stApp {
-            background: linear-gradient(160deg, #fcebf1 0%, #eaf4ff 52%, #f6f1ff 100%);
-            color: #2f3542;
+            background-color: #f6efe2;
+            background-image:
+                radial-gradient(circle at 20% 15%, rgba(201, 162, 78, 0.16), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(15, 61, 51, 0.12), transparent 45%),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(201, 162, 78, 0.05) 0px,
+                    rgba(201, 162, 78, 0.05) 2px,
+                    transparent 2px,
+                    transparent 14px
+                );
+            color: #1b2a26;
         }
         .block-container {
-            max-width: 820px;
-            padding-top: 2rem;
+            max-width: 860px;
+            padding-top: 1.8rem;
             padding-bottom: 4rem;
         }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.80);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.92);
-            border-radius: 24px;
-            padding: 28px;
+        .malay-card {
+            background: #fdfaf3;
+            border: 2px solid #c9a24e;
+            outline: 5px solid rgba(15, 61, 51, 0.12);
+            border-radius: 18px;
+            padding: 30px 26px;
             margin-bottom: 24px;
-            box-shadow: 0 12px 32px rgba(99, 110, 145, 0.12);
+            box-shadow: 0 14px 34px rgba(15, 61, 51, 0.12);
+            position: relative;
         }
-        .badge {
+        .malay-tag {
             display: inline-block;
-            background: #fce4ec;
-            color: #ad1457;
-            padding: 6px 14px;
+            background: #0f3d33;
+            color: #f3d78c;
+            border: 1px solid #c9a24e;
+            padding: 5px 16px;
             border-radius: 999px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
-            letter-spacing: 0.08em;
-            margin-bottom: 12px;
+            letter-spacing: 0.12em;
+            margin-bottom: 10px;
         }
-        .hero-title {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: #1e293b;
-            margin: 6px 0;
+        .malay-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2.15rem;
+            font-weight: 700;
+            color: #0f3d33;
             line-height: 1.25;
+            margin: 6px 0;
         }
-        .parent-note {
-            font-size: 0.95rem;
-            color: #475569;
-            margin-top: 4px;
+        .gold-divider {
+            height: 2px;
+            width: 150px;
+            margin: 14px auto;
+            background: linear-gradient(90deg, transparent, #c9a24e, transparent);
         }
-        .story-step {
-            border-left: 4px solid #f48fb1;
-            padding-left: 16px;
-            margin-bottom: 20px;
+        .couple-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 14px;
         }
-        .scene-3d-wrap {
-            perspective: 1000px;
-            display: flex;
-            justify-content: center;
-            margin: 18px 0 8px 0;
+        .couple-box {
+            background: #f7f1e3;
+            border: 1.5px solid #d4b46a;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
         }
-        .scene-3d-card {
+        .story-frame {
+            position: relative;
             width: 100%;
-            min-height: 220px;
-            border-radius: 20px;
-            background: linear-gradient(135deg, #271b3d 0%, #5c2d50 55%, #b56576 100%);
-            color: #fff8fa;
+            height: 290px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid #c9a24e;
+            margin-bottom: 14px;
+        }
+        .story-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .anim-zoom-in { animation: zoomIn 12s ease-in-out infinite alternate; }
+        .anim-zoom-out { animation: zoomOut 12s ease-in-out infinite alternate; }
+        .anim-pan-right { animation: panRight 12s ease-in-out infinite alternate; }
+        .anim-pan-left { animation: panLeft 12s ease-in-out infinite alternate; }
+
+        @keyframes zoomIn {
+            from { transform: scale(1.0); }
+            to   { transform: scale(1.14); }
+        }
+        @keyframes zoomOut {
+            from { transform: scale(1.15); }
+            to   { transform: scale(1.01); }
+        }
+        @keyframes panRight {
+            from { transform: scale(1.12) translateX(-4%); }
+            to   { transform: scale(1.12) translateX(4%); }
+        }
+        @keyframes panLeft {
+            from { transform: scale(1.12) translateX(4%); }
+            to   { transform: scale(1.12) translateX(-4%); }
+        }
+
+        .story-placeholder {
+            width: 100%;
+            height: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            color: #fdf5e2;
             text-align: center;
-            padding: 28px;
-            transform-style: preserve-3d;
-            animation: float3d 6s ease-in-out infinite;
-            box-shadow: 0 20px 40px rgba(39, 27, 61, 0.25);
-        }
-        @keyframes float3d {
-            0%   { transform: rotateY(-6deg) rotateX(3deg) translateY(0px); }
-            50%  { transform: rotateY(6deg) rotateX(-3deg) translateY(-8px); }
-            100% { transform: rotateY(-6deg) rotateX(3deg) translateY(0px); }
+            padding: 20px;
+            animation: zoomIn 10s ease-in-out infinite alternate;
         }
         div.stButton > button {
-            background: linear-gradient(90deg, #e07a9f, #7fb3f5);
-            color: white;
-            border: none;
+            background: linear-gradient(135deg, #0f3d33 0%, #1c5c4d 100%);
+            color: #f6dc96;
+            border: 1.5px solid #c9a24e;
             border-radius: 999px;
-            padding: 0.72rem 2rem;
+            padding: 0.75rem 2rem;
             font-weight: 700;
+            letter-spacing: 0.05em;
             width: 100%;
-            box-shadow: 0 8px 20px rgba(127, 179, 245, 0.35);
         }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
-nama_wanita_lengkap = format_nama_wanita()
-nama_pria_lengkap = format_nama_pria()
-
 # ==========================================
-# COVER
+# 1. SAMPUL UNDANGAN MELAYU
 # ==========================================
 if not st.session_state.opened:
     st.markdown(
         f"""
-        <div class="glass-card" style="text-align:center; padding: 48px 28px; margin-top: 5vh;">
-            <div class="badge">UNDANGAN DIGITAL • FILM PENDEK 3D</div>
-            <div style="font-size:0.95rem; color:#64748b;">Kepada Yth.</div>
-            <div style="font-size:1.35rem; font-weight:700; color:#334155; margin:4px 0 18px 0;">{guest_name}</div>
-            <div class="hero-title">{CONFIG["mempelai_wanita"]} &amp; {CONFIG["mempelai_pria"]}</div>
-            <p style="color:#475569; font-size:1rem; margin-bottom:22px;">{CONFIG["subjudul"]}</p>
-            <div class="scene-3d-wrap">
-                <div class="scene-3d-card" style="min-height:170px;">
-                    <div style="font-size:2.3rem; margin-bottom:8px;">👑🎬</div>
-                    <div style="font-size:1.15rem; font-weight:700;">{CONFIG["judul_acara"]}</div>
-                    <div style="font-size:0.88rem; opacity:0.9; margin-top:4px;">{CONFIG["tanggal_teks"]}</div>
-                </div>
+        <div class="malay-card" style="text-align:center; padding: 44px 26px; margin-top: 4vh;">
+            <div class="malay-tag">✦ {CONFIG["judul_warkah"].upper()} ✦</div>
+            <div style="font-family:Georgia,serif; color:#7a5c1e; font-size:1rem; margin-top:6px;">
+                {CONFIG["salam"]}
+            </div>
+            <div class="gold-divider"></div>
+            <div class="malay-title">{CONFIG["mempelai_wanita"]} &amp; {CONFIG["mempelai_pria"]}</div>
+            <div style="color:#4b5e57; font-size:0.95rem; margin-top:10px;">Kepada Yth. Tamu Kehormatan</div>
+            <div style="font-family:Georgia,serif; font-size:1.45rem; font-weight:700; color:#0f3d33; margin:4px 0 18px 0;">
+                {guest_name}
+            </div>
+            <div style="font-size:0.9rem; color:#6b5b3e;">
+                {CONFIG["tanggal_teks"]} • {CONFIG["lokasi_nama"]}
             </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
-    if st.button("Buka Undangan & Tonton Kisahnya"):
+    if st.button("Buka Warkah Undangan"):
         st.session_state.opened = True
         st.rerun()
     st.stop()
 
 # ==========================================
-# KONTEN UTAMA
+# 2. PENGENALAN MEMPELAI
 # ==========================================
 st.markdown(
     f"""
-    <div class="glass-card" style="text-align:center;">
-        <div class="badge">THE SHORT FILM</div>
-        <div class="hero-title">{nama_wanita_lengkap}</div>
-        <div style="font-size:1.25rem; font-weight:700; color:#ad1457; margin:4px 0;">&amp;</div>
-        <div class="hero-title">{nama_pria_lengkap}</div>
-        <p class="parent-note" style="margin-top:12px;">
-            Hai <b>{guest_name}</b>, terima kasih telah hadir menyaksikan kisah yang akhirnya berujung bahagia.
+    <div class="malay-card" style="text-align:center;">
+        <div class="malay-tag">PENGENALAN MEMPELAI</div>
+        <div style="font-family:Georgia,serif; color:#7a5c1e; font-size:1rem;">{CONFIG["salam"]}</div>
+        <p style="color:#3c4d47; max-width:640px; margin:10px auto 0 auto; line-height:1.65;">
+            Dengan memohon rahmat dan ridho Allah SWT, kami mengundang <b>{guest_name}</b> untuk hadir
+            menyaksikan penyatuan dua jiwa yang telah menempuh perjalanan panjang.
         </p>
+        <div class="gold-divider"></div>
+        <div class="couple-grid">
+            <div class="couple-box">
+                <div style="font-size:0.78rem; letter-spacing:0.12em; color:#8a671f; font-weight:700;">MEMPELAI WANITA</div>
+                <div style="font-family:Georgia,serif; font-size:1.3rem; font-weight:700; color:#0f3d33; margin:6px 0;">
+                    {nama_wanita_lengkap()}
+                </div>
+                <p style="font-size:0.9rem; color:#43534d; line-height:1.55; margin:0;">
+                    {CONFIG["bio_wanita"]}
+                </p>
+            </div>
+            <div class="couple-box">
+                <div style="font-size:0.78rem; letter-spacing:0.12em; color:#8a671f; font-weight:700;">MEMPELAI PRIA</div>
+                <div style="font-family:Georgia,serif; font-size:1.3rem; font-weight:700; color:#0f3d33; margin:6px 0;">
+                    {nama_pria_lengkap()}
+                </div>
+                <p style="font-size:0.9rem; color:#43534d; line-height:1.55; margin:0;">
+                    {CONFIG["bio_pria"]}
+                </p>
+            </div>
+        </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-# 1. PEMUTAR FILM 3D
-st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-st.subheader("🎥 Film Singkat 3D")
-video_file = Path(CONFIG["video_path"])
-if video_file.exists():
-    st.video(str(video_file))
-    st.caption("Putar film animasi 3D kisah Indah & Fauzi.")
-else:
-    st.markdown(
-        """
-        <div class="scene-3d-wrap">
-            <div class="scene-3d-card">
-                <div style="font-size:2.5rem; margin-bottom:10px;">🎞️👑</div>
-                <div style="font-size:1.2rem; font-weight:800;">Slot Film Animasi 3D</div>
-                <div style="font-size:0.9rem; opacity:0.92; max-width:460px; margin-top:8px;">
-                    Upload video MP4 hasil render 3D kamu ke <b>assets/story_3d.mp4</b> di GitHub,
-                    maka filmnya akan otomatis tampil di sini.
-                </div>
+# ==========================================
+# 3. KISAH HIDUP (GAMBAR DIANIMASIKAN)
+# ==========================================
+st.markdown('<div class="malay-card">', unsafe_allow_html=True)
+st.markdown(
+    '<div style="text-align:center;"><div class="malay-tag">HIKAYAT CINTA • ANIMASI GAMBAR</div>'
+    '<div class="malay-title" style="font-size:1.7rem;">Dari Luka Menjadi Mahkota</div></div>',
+    unsafe_allow_html=True,
+)
+
+for ch in CONFIG["chapters"]:
+    data_uri = img_to_data_uri(ch["image"])
+    if data_uri:
+        media_html = f'<img src="{data_uri}" class="story-img anim-{ch["anim"]}" alt="{ch["judul"]}" />'
+    else:
+        media_html = f"""
+        <div class="story-placeholder" style="background:{ch["palette"]};">
+            <div style="font-size:2.4rem;">{ch["motif"]}</div>
+            <div style="font-family:Georgia,serif; font-size:1.15rem; font-weight:700; margin-top:6px;">{ch["judul"]}</div>
+            <div style="font-size:0.82rem; opacity:0.88; margin-top:6px;">
+                Upload gambar ke <b>{ch["image"]}</b> agar otomatis dianimasikan di sini
             </div>
         </div>
-        """,
-        unsafe_allow_html=True,
-    )
-st.markdown("</div>", unsafe_allow_html=True)
+        """
 
-# 2. KISAH HIDUP PER BABAK
-st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-st.subheader("📖 Kisah Perjalanan")
-for item in CONFIG["chapters"]:
     st.markdown(
         f"""
-        <div class="story-step">
-            <div style="font-size:0.78rem; font-weight:700; color:#ad1457; letter-spacing:0.06em;">
-                {item["emoji"]} {item["bab"]}
+        <div style="margin-top:22px; padding-bottom:18px; border-bottom:1px dashed #d4b46a;">
+            <div style="font-size:0.78rem; font-weight:700; letter-spacing:0.1em; color:#8a671f; margin-bottom:8px;">
+                {ch["bab"]}
             </div>
-            <div style="font-size:1.18rem; font-weight:700; color:#1e293b; margin:2px 0 6px 0;">
-                {item["judul"]}
+            <div class="story-frame">{media_html}</div>
+            <div style="font-family:Georgia,serif; font-size:1.25rem; font-weight:700; color:#0f3d33;">
+                {ch["judul"]}
             </div>
-            <div style="font-size:0.96rem; color:#475569; line-height:1.65;">
-                {item["cerita"]}
-            </div>
+            <p style="color:#3c4d47; line-height:1.65; margin:6px 0 0 0;">{ch["cerita"]}</p>
         </div>
         """,
         unsafe_allow_html=True,
     )
+
+video_file = Path(CONFIG["video_path"])
+if video_file.exists():
+    st.markdown("<br>", unsafe_allow_html=True)
+    st.markdown("**🎬 Cuplikan Film 3D Tambahan**")
+    st.video(str(video_file))
 st.markdown("</div>", unsafe_allow_html=True)
 
-# 3. DETAIL ACARA & HITUNG MUNDUR
-target_dt = datetime.fromisoformat(CONFIG["tanggal_acara"])
-hari = max((target_dt - datetime.now()).days, 0)
-
+# ==========================================
+# 4. WAKTU, TEMPAT & HITUNG MUNDUR
+# ==========================================
+sisa_hari = max((datetime.fromisoformat(CONFIG["tanggal_acara"]) - datetime.now()).days, 0)
 st.markdown(
     f"""
-    <div class="glass-card" style="text-align:center;">
-        <div class="badge">SAVE THE DATE</div>
-        <h3 style="margin:6px 0 10px 0; color:#1e293b;">{CONFIG["tanggal_teks"]}</h3>
-        <p style="margin:4px 0; color:#475569;"><b>Waktu:</b> {CONFIG["waktu_teks"]}</p>
-        <p style="margin:4px 0; color:#475569;"><b>Tempat:</b> {CONFIG["lokasi_nama"]} — {CONFIG["lokasi_alamat"]}</p>
-        <div style="margin:18px auto 14px auto; display:inline-block; background:#fce4ec; color:#ad1457; padding:10px 22px; border-radius:14px; font-weight:800; font-size:1.1rem;">
-            ⏳ {hari} Hari Menuju Hari Bahagia
+    <div class="malay-card" style="text-align:center;">
+        <div class="malay-tag">MAJLIS RESEPSI</div>
+        <div class="malay-title" style="font-size:1.65rem;">{CONFIG["tanggal_teks"]}</div>
+        <p style="margin:6px 0; color:#3c4d47;"><b>Waktu:</b> {CONFIG["waktu_teks"]}</p>
+        <p style="margin:6px 0; color:#3c4d47;"><b>Lokasi:</b> {CONFIG["lokasi_nama"]} — {CONFIG["lokasi_alamat"]}</p>
+        <div style="display:inline-block; margin:14px 0; padding:10px 22px; border-radius:12px; background:#0f3d33; color:#f6dc96; font-weight:700;">
+            ⏳ {sisa_hari} Hari Menuju Hari Bahagia
         </div>
         <br>
         <a href="{CONFIG["maps_url"]}" target="_blank"
-           style="display:inline-block; margin-top:8px; text-decoration:none; background:#1e293b; color:white; padding:10px 22px; border-radius:999px; font-weight:600; font-size:0.92rem;">
-           📍 Buka Google Maps
+           style="display:inline-block; margin-top:6px; text-decoration:none; background:#c9a24e; color:#0f3d33; padding:10px 24px; border-radius:999px; font-weight:700;">
+           📍 Penunjuk Arah (Maps)
         </a>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-# 4. RSVP & UCAPAN
-st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-st.subheader("💌 Ucapan & Doa")
-with st.form("rsvp_form", clear_on_submit=True):
-    nama_pengirim = st.text_input("Nama", value="" if guest_name == "Tamu Undangan" else guest_name)
-    status_hadir = st.selectbox("Kehadiran", ["Hadir", "Masih Ragu", "Tidak Bisa Hadir"])
-    pesan = st.text_area("Tulis doa untuk Indah & Fauzi")
-    kirim = st.form_submit_button("Kirim Ucapan")
-
+# ==========================================
+# 5. UCAPAN & DOA
+# ==========================================
+st.markdown('<div class="malay-card">', unsafe_allow_html=True)
+st.markdown('<div class="malay-tag">BUKU TAMU & DOA</div>', unsafe_allow_html=True)
+with st.form("buku_tamu", clear_on_submit=True):
+    nama = st.text_input("Nama", value="" if guest_name == "Tamu Undangan" else guest_name)
+    hadir = st.selectbox("Konfirmasi Kehadiran", ["Hadir", "Masih Ragu", "Tidak Bisa Hadir"])
+    doa = st.text_area("Titipan Doa & Ucapan")
+    kirim = st.form_submit_button("Kirim Doa")
     if kirim:
-        if nama_pengirim.strip() and pesan.strip():
-            st.session_state.ucapan_list.insert(
-                0,
-                {
-                    "nama": nama_pengirim.strip(),
-                    "kehadiran": status_hadir,
-                    "pesan": pesan.strip(),
-                },
-            )
-            st.success("Ucapanmu sudah terkirim!")
+        if nama.strip() and doa.strip():
+            st.session_state.ucapan_list.insert(0, {"nama": nama.strip(), "kehadiran": hadir, "pesan": doa.strip()})
+            st.success("Doa telah tercatat.")
         else:
-            st.warning("Isi nama dan ucapan dulu ya.")
+            st.warning("Lengkapi nama dan doa terlebih dahulu.")
 
-for u in st.session_state.ucapan_list:
+for item in st.session_state.ucapan_list:
     st.markdown(
         f"""
-        <div style="background:#fff8fb; border-radius:14px; padding:12px 16px; margin-top:10px; border:1px solid #f8bbd0;">
-            <b>{u["nama"]}</b>
-            <span style="font-size:0.78rem; background:#fce4ec; color:#ad1457; padding:2px 8px; border-radius:999px; margin-left:6px;">
-                {u["kehadiran"]}
+        <div style="background:#f7f1e3; border:1px solid #d4b46a; border-radius:12px; padding:12px 16px; margin-top:10px;">
+            <b>{item["nama"]}</b>
+            <span style="font-size:0.78rem; background:#0f3d33; color:#f6dc96; padding:2px 9px; border-radius:999px; margin-left:6px;">
+                {item["kehadiran"]}
             </span>
-            <div style="color:#475569; margin-top:6px; font-size:0.94rem;">{u["pesan"]}</div>
+            <div style="color:#3c4d47; margin-top:6px;">{item["pesan"]}</div>
         </div>
         """,
         unsafe_allow_html=True,
